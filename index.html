@@ -1,1 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- CHANGED TITLE -->
+<title>Shadow Anime Universe</title>
+
+<style>
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== BACKGROUND (PARALLAX) ===== */
+body {
+  background:
+    linear-gradient(rgba(0,20,30,0.88), rgba(0,20,30,0.88)),
+    url("images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ===== GRID LAYOUT ===== */
+.container {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+  grid-area: header;
+  padding: 20px;
+  text-align: center;
+  font-size: 2rem;
+
+  /* CHANGED COLOR */
+  background: linear-gradient(90deg,#00c6ff,#0072ff);
+  text-shadow: 0 0 15px #00c6ff;
+}
+
+/* ===== SIDEBAR ===== */
+aside {
+  grid-area: sidebar;
+  padding: 20px;
+
+  /* CHANGED COLOR */
+  background: rgba(0,30,50,0.88);
+}
+
+aside h2 {
+  margin-bottom: 15px;
+  color: #7fdfff;
+}
+
+aside ul {
+  list-style: none;
+}
+
+aside li {
+  padding: 10px;
+  margin-bottom: 10px;
+
+  /* CHANGED COLOR */
+  border: 1px solid #00c6ff;
+  border-radius: 6px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+aside li:hover {
+  background: #00c6ff;
+  color: black;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  display: block;
+}
+
+.nav-link:hover {
+  color: black;
+}
+
+/* Highlight current page */
+.active {
+  background: #00c6ff;
+  color: black;
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+  grid-area: main;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+/* ===== FLIP CARD ===== */
+.flip-card {
+  perspective: 1000px;
+  height: 320px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.flip-card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Front Image */
+.flip-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Back Info */
+.flip-back {
+
+  /* CHANGED COLOR */
+  background: rgba(0,40,70,0.96);
+
+  transform: rotateY(180deg);
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  grid-area: footer;
+  text-align: center;
+  padding: 15px;
+
+  /* CHANGED COLOR */
+  background: rgba(0,20,40,0.95);
+  border-top: 2px solid #00c6ff;
+}
+
+/* ===== MEDIA QUERY (MOBILE) ===== */
+@media (max-width: 600px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main"
+      "sidebar"
+      "footer";
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- CHANGED HEADER TITLE -->
+<header>Shadow Anime Universe</header>
+
+<aside>
+  <h2>Categories</h2>
+  <ul>
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li class="active">Action</li>
+    <li><a href="fantasy.html" class="nav-link">Fantasy</a></li>
+    <li><a href="romance.html" class="nav-link">Romance</a></li>
+    <li><a href="scifi.html" class="nav-link">Sci-Fi</a></li>
+  </ul>
+</aside>
+
+<main>
+
+<!-- 1 -->
+<div class="flip-card">
+  <div class="flip-inner">
+    <div class="flip-front">
+      <img src="img/naruto.jpeg" alt="Naruto">
+    </div>
+    <div class="flip-back">
+      <h3>Naruto</h3>
+      <p>Ninja battles and powerful jutsu.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Add your remaining cards here -->
+
+</main>
+
+<footer>© 2026 Shadow Anime Universe</footer>
+
+</div>
+
+</body>
+  </html>
